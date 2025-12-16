@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rapoarte Zboruri Otopeni</title>
+    <style>
+        body { font-family: sans-serif; margin: 20px; background-color: #f0f0f0; }
+        .container { display: flex; gap: 20px; }
+        .table-container {
+            flex: 1; background-color: #fff; border-radius: 8px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1); overflow: hidden;
+            display: flex; 
+            flex-direction: column;
+        }
+        h1, h2 { text-align: center; color: #333; }
+        h2 { background-color: #4CAF50; color: white; padding: 12px; margin: 0; }
+        table { width: 100%; border-collapse: collapse; }
+        th, td { border: 1px solid #ddd; padding: 10px; text-align: left; font-size: 0.9em; }
+        th { background-color: #555; color: white; } 
+        tbody tr:nth-child(even) { background-color: #f9f9f9; }
+        tbody tr:hover { background-color: #e2e2e2; }
+        .status-landing { color: blue; font-weight: bold; }
+        .status-takeoff { color: green; font-weight: bold; }
+        .link-nav { display: block; text-align: center; margin-bottom: 20px; font-size: 1.1em; text-decoration: none; color: #007bff; }
+        .link-nav:hover { text-decoration: underline; }
+        .scrollable-table { max-height: 70vh; overflow-y: auto; flex-grow: 1;} 
+        thead th { position: sticky; top: 0; z-index: 1; }
+
+        .download-button {
+            display: block; 
+            margin: 10px auto; 
+            padding: 8px 15px;
+            background-color: #007bff;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 0.9em;
+            text-align: center;
+            width: 80%; 
+        }
+        .download-button:hover { background-color: #0056b3; }
+    </style>
+</head>
+<body>
+
+    <h1>Rapoarte Zboruri Otopeni (Live)</h1>
+    <a href="index.html" class="link-nav">← Înapoi la Hartă</a>
+
+    <div class="container">
+        <div class="table-container">
+            <h2>⬇️ Zboruri în Aterizare</h2>
+            <button id="download-landing" class="download-button">📄 Descarcă CSV (Aterizări)</button>
+            <div class="scrollable-table">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Zbor</th>
+                            <th>Ora</th>
+                            <th>Status</th>
+                            <th>ID Avion</th>
+                        </tr>
+                    </thead>
+                    <tbody id="landing-table-body">
+                        <tr><td colspan="5"><i>Se încarcă...</i></td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <div class="table-container">
+            <h2>⬆️ Zboruri în Decolare</h2>
+            <button id="download-takeoff" class="download-button">📄 Descarcă CSV (Decolări)</button>
+             <div class="scrollable-table">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Zbor</th>
+                            <th>Ora</th>
+                            <th>Status</th>
+                            <th>ID Avion</th>
+                        </tr>
+                    </thead>
+                    <tbody id="takeoff-table-body">
+                         <tr><td colspan="5"><i>Se încarcă...</i></td></tr>
+                    </tbody>
+                </table>
+             </div>
+        </div>
+    </div>
+
+    <script src="rapoarte.js"></script>
+</body>
+</html>
